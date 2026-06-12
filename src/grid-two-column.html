@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Grid 两列布局使用文档</title>
+  <style>
+    /* ========== 页面基础样式 ========== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.6;
+      color: #333;
+      background-color: #f5f7fa;
+      padding: 40px 20px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 8px;
+      color: #1a1a2e;
+    }
+
+    h2 {
+      font-size: 1.4rem;
+      margin: 32px 0 12px;
+      color: #16213e;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 6px;
+    }
+
+    p, li {
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: #666;
+      margin-bottom: 32px;
+    }
+
+    /* ========== 代码块样式 ========== */
+    pre {
+      background: #1e293b;
+      color: #e2e8f0;
+      padding: 20px;
+      border-radius: 8px;
+      overflow-x: auto;
+      margin: 16px 0;
+      font-size: 0.9rem;
+      line-height: 1.7;
+    }
+
+    code {
+      font-family: "SF Mono", "Fira Code", "Fira Mono", Menlo, Consolas, monospace;
+    }
+
+    /* 行内代码 */
+    p code, li code {
+      background: #e2e8f0;
+      color: #c7254e;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.9em;
+    }
+
+    .comment { color: #64748b; }
+    .property { color: #7dd3fc; }
+    .value { color: #86efac; }
+    .selector { color: #c4b5fd; }
+    .tag { color: #f472b6; }
+    .attr { color: #fbbf24; }
+    .string { color: #86efac; }
+
+    /* ========== 说明框 ========== */
+    .note {
+      background: #eff6ff;
+      border-left: 4px solid #3b82f6;
+      padding: 16px 20px;
+      border-radius: 0 8px 8px 0;
+      margin: 16px 0;
+    }
+
+    .note strong {
+      color: #1d4ed8;
+    }
+
+    /* ========================================
+       示例 1：基础两列 Grid 布局
+       ======================================== */
+    .grid-basic {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .grid-basic .card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+
+    /* ========================================
+       示例 2：带卡片的完整两列布局
+       ======================================== */
+    .grid-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+    }
+
+    .card-image {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-body {
+      padding: 20px;
+    }
+
+    .card-body h3 {
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+      color: #1a1a2e;
+    }
+
+    .card-body p {
+      color: #64748b;
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+    }
+
+    .card-tag {
+      display: inline-block;
+      background: #eff6ff;
+      color: #3b82f6;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+
+    /* ========================================
+       示例 3：不同 gap 值对比
+       ======================================== */
+    .gap-demo {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      margin-bottom: 16px;
+    }
+
+    .gap-demo .box {
+      background: #3b82f6;
+      color: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      text-align: center;
+      font-weight: 500;
+    }
+
+    .gap-0 { gap: 0; }
+    .gap-8 { gap: 8px; }
+    .gap-16 { gap: 16px; }
+    .gap-24 { gap: 24px; }
+
+    /* ========== 示例区域 ========== */
+    .example-section {
+      background: #f0f4f8;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 24px;
+      margin: 16px 0;
+    }
+
+    .example-label {
+      display: inline-block;
+      background: #3b82f6;
+      color: #fff;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    /* ========== 属性表格 ========== */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      background: #fff;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
+
+    th, td {
+      padding: 12px 16px;
+      text-align: left;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    th {
+      background: #f8fafc;
+      font-weight: 600;
+      color: #475569;
+      font-size: 0.9rem;
+    }
+
+    td {
+      font-size: 0.9rem;
+    }
+
+    td code {
+      background: #e2e8f0;
+      color: #c7254e;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.85em;
+    }
+
+    /* 占位图片样式 */
+    .placeholder-img {
+      width: 100%;
+      height: 160px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+    }
+
+    .img-1 { background: linear-gradient(135deg, #667eea, #764ba2); }
+    .img-2 { background: linear-gradient(135deg, #f093fb, #f5576c); }
+    .img-3 { background: linear-gradient(135deg, #4facfe, #00f2fe); }
+    .img-4 { background: linear-gradient(135deg, #43e97b, #38f9d7); }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- ==================== 文档标题 ==================== -->
+    <h1>CSS Grid 两列布局使用文档</h1>
+    <p class="subtitle">掌握 <code>grid-template-columns: 1fr 1fr</code> 与 <code>gap: 16px</code> 的核心用法</p>
+
+    <!-- ==================== 核心概念 ==================== -->
+    <h2>1. 核心概念</h2>
+    <p>CSS Grid 是一种强大的二维布局系统。实现两列等宽布局只需两行关键代码：</p>
+
+    <pre><code><span class="selector">.container</span> {
+  <span class="property">display</span>: <span class="value">grid</span>;
+  <span class="property">grid-template-columns</span>: <span class="value">1fr 1fr</span>;
+  <span class="property">gap</span>: <span class="value">16px</span>;
+}</code></pre>
+
+    <div class="note">
+      <strong>关键点：</strong>
+      <code>1fr</code> 是 Grid 独有的单位，表示"可用空间的等分"。<code>1fr 1fr</code> 意味着将容器宽度平均分成两份，每份各占 <code>1fr</code>。
+    </div>
+
+    <!-- ==================== 属性详解 ==================== -->
+    <h2>2. 属性详解</h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th>属性</th>
+          <th>值</th>
+          <th>说明</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>display</code></td>
+          <td><code>grid</code></td>
+          <td>将容器设为 Grid 布局</td>
+        </tr>
+        <tr>
+          <td><code>grid-template-columns</code></td>
+          <td><code>1fr 1fr</code></td>
+          <td>定义两列，各占可用空间的 1 等份（即各 50%）</td>
+        </tr>
+        <tr>
+          <td><code>gap</code></td>
+          <td><code>16px</code></td>
+          <td>设置行列之间的间距为 16 像素</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3 style="margin-top: 20px; font-size: 1.1rem;">关于 <code>1fr</code> 的理解</h3>
+    <ul style="margin-top: 8px; padding-left: 20px;">
+      <li><code>1fr 1fr</code> — 两列等宽，各占 50%</li>
+      <li><code>1fr 2fr</code> — 第一列占 1/3，第二列占 2/3</li>
+      <li><code>200px 1fr</code> — 第一列固定 200px，第二列占满剩余空间</li>
+      <li><code>1fr 1fr 1fr</code> — 三列等宽，各占 33.3%</li>
+    </ul>
+
+    <!-- ==================== gap 对比 ==================== -->
+    <h2>3. gap 间距对比</h2>
+    <p><code>gap</code> 属性控制网格项之间的间距，以下是对比效果：</p>
+
+    <div class="example-section">
+      <span class="example-label">实时对比</span>
+
+      <p style="margin-bottom: 8px; font-weight: 500;">gap: 0</p>
+      <div class="gap-demo gap-0" style="margin-bottom: 20px;">
+        <div class="box">左</div>
+        <div class="box">右</div>
+      </div>
+
+      <p style="margin-bottom: 8px; font-weight: 500;">gap: 8px</p>
+      <div class="gap-demo gap-8" style="margin-bottom: 20px;">
+        <div class="box">左</div>
+        <div class="box">右</div>
+      </div>
+
+      <p style="margin-bottom: 8px; font-weight: 500;">gap: 16px（推荐）</p>
+      <div class="gap-demo gap-16" style="margin-bottom: 20px;">
+        <div class="box">左</div>
+        <div class="box">右</div>
+      </div>
+
+      <p style="margin-bottom: 8px; font-weight: 500;">gap: 24px</p>
+      <div class="gap-demo gap-24">
+        <div class="box">左</div>
+        <div class="box">右</div>
+      </div>
+    </div>
+
+    <!-- ==================== 基础示例 ==================== -->
+    <h2>4. 基础两列布局示例</h2>
+
+    <div class="example-section">
+      <span class="example-label">示例 1 — 基础两列</span>
+      <div class="grid-basic">
+        <div class="card">
+          <h3>左侧内容</h3>
+          <p>这是 Grid 两列布局的左侧区域，宽度自动占满可用空间的一半。</p>
+        </div>
+        <div class="card">
+          <h3>右侧内容</h3>
+          <p>这是 Grid 两列布局的右侧区域，与左侧等宽，中间有 16px 的间距。</p>
+        </div>
+      </div>
+    </div>
+
+    <pre><code><span class="comment">&lt;!-- HTML 结构 --&gt;</span>
+<span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="string">"grid-container"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="string">"card"</span><span class="tag">&gt;</span>左侧内容<span class="tag">&lt;/div&gt;</span>
+  <span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="string">"card"</span><span class="tag">&gt;</span>右侧内容<span class="tag">&lt;/div&gt;</span>
+<span class="tag">&lt;/div&gt;</span>
+
+<span class="comment">&lt;!-- CSS 样式 --&gt;</span>
+<span class="selector">.grid-container</span> {
+  <span class="property">display</span>: <span class="value">grid</span>;
+  <span class="property">grid-template-columns</span>: <span class="value">1fr 1fr</span>;
+  <span class="property">gap</span>: <span class="value">16px</span>;
+}</code></pre>
+
+    <!-- ==================== 卡片示例 ==================== -->
+    <h2>5. 卡片列表完整示例</h2>
+    <p>以下是一个实际场景中常见的卡片列表布局，使用 Grid 两列排列：</p>
+
+    <div class="example-section">
+      <span class="example-label">示例 2 — 卡片列表</span>
+      <div class="grid-cards">
+
+        <!-- 卡片 1 -->
+        <div class="card">
+          <div class="placeholder-img img-1">🎨</div>
+          <div class="card-body">
+            <h3>设计系统</h3>
+            <p>构建统一的视觉语言，确保产品在不同场景下保持一致的外观与交互体验。</p>
+            <span class="card-tag">UI/UX</span>
+          </div>
+        </div>
+
+        <!-- 卡片 2 -->
+        <div class="card">
+          <div class="placeholder-img img-2">⚡</div>
+          <div class="card-body">
+            <h3>性能优化</h3>
+            <p>通过代码拆分、懒加载和缓存策略，提升页面加载速度与运行效率。</p>
+            <span class="card-tag">前端</span>
+          </div>
+        </div>
+
+        <!-- 卡片 3 -->
+        <div class="card">
+          <div class="placeholder-img img-3">🔒</div>
+          <div class="card-body">
+            <h3>安全实践</h3>
+            <p>防范 XSS、CSRF 等常见攻击，保障用户数据与系统安全。</p>
+            <span class="card-tag">安全</span>
+          </div>
+        </div>
+
+        <!-- 卡片 4 -->
+        <div class="card">
+          <div class="placeholder-img img-4">📊</div>
+          <div class="card-body">
+            <h3>数据分析</h3>
+            <p>利用埋点与可视化工具，追踪用户行为并驱动产品决策。</p>
+            <span class="card-tag">数据</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <pre><code><span class="comment">&lt;!-- HTML 结构 --&gt;</span>
+<span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="string">"grid-cards"</span><span class="tag">&gt;</span>
+
+  <span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="string">"card"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;img</span> <span class="attr">class</span>=<span class="string">"card-image"</span> <span class="attr">src</span>=<span class="string">"img1.jpg"</span> <span class="attr">alt</span>=<span class="string">"设计系统"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="string">"card-body"</span><span class="tag">&gt;</span>
+      <span class="tag">&lt;h3&gt;</span>设计系统<span class="tag">&lt;/h3&gt;</span>
+      <span class="tag">&lt;p&gt;</span>构建统一的视觉语言...<span class="tag">&lt;/p&gt;</span>
+      <span class="tag">&lt;span</span> <span class="attr">class</span>=<span class="string">"card-tag"</span><span class="tag">&gt;</span>UI/UX<span class="tag">&lt;/span&gt;</span>
+    <span class="tag">&lt;/div&gt;</span>
+  <span class="tag">&lt;/div&gt;</span>
+
+  <span class="comment">&lt;!-- 更多卡片... --&gt;</span>
+
+<span class="tag">&lt;/div&gt;</span>
+
+<span class="comment">&lt;!-- CSS 样式 --&gt;</span>
+<span class="selector">.grid-cards</span> {
+  <span class="property">display</span>: <span class="value">grid</span>;
+  <span class="property">grid-template-columns</span>: <span class="value">1fr 1fr</span>;
+  <span class="property">gap</span>: <span class="value">16px</span>;
+}
+
+<span class="selector">.card</span> {
+  <span class="property">background</span>: <span class="value">#fff</span>;
+  <span class="property">border-radius</span>: <span class="value">12px</span>;
+  <span class="property">overflow</span>: <span class="value">hidden</span>;
+  <span class="property">box-shadow</span>: <span class="value">0 2px 8px rgba(0, 0, 0, 0.08)</span>;
+}
+
+<span class="selector">.card-image</span> {
+  <span class="property">width</span>: <span class="value">100%</span>;
+  <span class="property">height</span>: <span class="value">160px</span>;
+  <span class="property">object-fit</span>: <span class="value">cover</span>;
+}
+
+<span class="selector">.card-body</span> {
+  <span class="property">padding</span>: <span class="value">20px</span>;
+}</code></pre>
+
+    <!-- ==================== 常见问题 ==================== -->
+    <h2>6. 常见问题</h2>
+
+    <h3 style="font-size: 1rem; margin-top: 16px;"><code>gap</code> 和 <code>margin</code> 有什么区别？</h3>
+    <p><code>gap</code> 只控制网格项之间的间距，不会在容器边缘产生额外空间；而 <code>margin</code> 会在每个元素四周都添加间距，导致边缘对齐问题。</p>
+
+    <h3 style="font-size: 1rem; margin-top: 16px;">子元素数量不是 2 的倍数怎么办？</h3>
+    <p>Grid 会自动将多出的子元素排到下一行。例如 3 个子元素在两列布局中，前两个占满第一行，第三个自动进入第二行并占满左列。</p>
+
+    <h3 style="font-size: 1rem; margin-top: 16px;">如何实现响应式两列布局？</h3>
+    <p>结合 <code>repeat()</code> 和 <code>auto-fit</code> 可以实现自适应列数：</p>
+
+    <pre><code><span class="selector">.grid-responsive</span> {
+  <span class="property">display</span>: <span class="value">grid</span>;
+  <span class="property">grid-template-columns</span>: <span class="value">repeat(auto-fit, minmax(280px, 1fr))</span>;
+  <span class="property">gap</span>: <span class="value">16px</span>;
+}
+
+<span class="comment">/* 屏幕宽度足够时自动两列，窄屏时自动变为单列 */</span></code></pre>
+
+    <!-- ==================== 总结 ==================== -->
+    <h2>7. 总结</h2>
+    <div class="note">
+      <strong>Grid 两列布局三步走：</strong>
+      <ol style="padding-left: 20px; margin-top: 8px;">
+        <li>容器设置 <code>display: grid</code></li>
+        <li>定义列 <code>grid-template-columns: 1fr 1fr</code></li>
+        <li>设置间距 <code>gap: 16px</code></li>
+      </ol>
+    </div>
+
+  </div>
+</body>
+</html>
